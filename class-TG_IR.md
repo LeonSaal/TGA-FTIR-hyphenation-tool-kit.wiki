@@ -2,7 +2,7 @@
 ## TG_IR(name, alias = 'load')
 Initializes object with either TG or IR data or both. All files to be read must be within a subdirectory of the path supplied in `settings.ini` under _dir_data_. The functions reading TG and IR-data are designed to work with the output of distinct devices, namely the TGA/DSC 3+ thermobalance (Mettler Toledo) and Nicolet iS50 FTIR-spectrometer (Thermo Scientic). For other devices, the code has to be modified accordingly. Further information can be found on the page on [Adaption](https://github.com/LeonSaal/TG_IR/wiki/Adaption).
 ## Parameters
-+ **name: str**. unique root name of measurement. 
++ **name: str**. Unique root name of measurement. 
 
 Optional:
 + **alias: str**. Default 'load'. Alias for measurement to show in plots. If default, tries to read alias from `Samplelog.xlsx`, except is the supplied _name_.
@@ -40,16 +40,17 @@ Columns:
 ___
 # Methods
 ## `TG_IR.corr`
-### TG_IR.corr(self, baseline, **kwargs)
-Corrects raw data with data from reference measurement. 
+### TG_IR.corr(self, reference, **kwargs)
+Corrects raw data with data from reference measurement. For more information visit the page on the [Correction of raw data](https://github.com/LeonSaal/TG_IR/wiki/Correction-of-raw-data). From the corrected data, the drying point is derived and the total amount of released gases is calculated. TG_IR.info is expanded by the keywords:
++
 
 ### Parameters
-+ **baseline: str**.
++ **reference: str**.  Unique root name of reference measurement. 
 
 Optional:
-+ **how: {'h2o', 'mass', None} or float**. default 'h2o'
-+ **plot: boolean**. default False
-+ **ref_mass: {'sample_mass', 'dry_mass', 'final_mass', None}**. default=None
++ **how: {'h2o', 'mass', float, None}**. default 'h2o'. Method to determine the dry point of the sample. If 'h2o', the dry point is derived from the water peak between 50 and 200 °C. Similar with 'mass', the dry point is derived from DTG. If a float is supplied, the value is interpreted as the dry temperature. If the sample is expected to be dry in the first place, None should be supplied.  
++ **plot: boolean**. default False. Show plots with data after and prior to correction as well as the determination of the dry point.
++ **ref_mass: {'sample_mass', 'dry_mass', 'final_mass', None}**. default None.
 
 ## `TG_IR.plot`
 ### TG_IR.plot(self, which, save = False, x_axis = 'Ts', y_axis = 'orig', ylim = [None,None], xlim = [None,None], legend = False, gases = [])
