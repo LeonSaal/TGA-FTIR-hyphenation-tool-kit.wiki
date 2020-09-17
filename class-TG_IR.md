@@ -1,4 +1,5 @@
 The `TG_IR` class is the core of this project, that unites all he necessary funcionality.
+_A showcase can be found on the [example](https://github.com/LeonSaal/TG_IR/wiki/Example) page._
 
 # Initialization
 ## TG_IR(name, mode = 'construct', alias = 'load')
@@ -107,5 +108,3 @@ Calibrate IR by either loading provided data or recalibrating with TG and IR dat
 
 If mode = 'recalibrate':
 + **method: {'max', 'co_oxi', 'mlr'}**. Default 'max'. Method to use for calibration. 
-
-_A showcase can be found on the [example](https://github.com/LeonSaal/TG_IR/wiki/Example) page._
