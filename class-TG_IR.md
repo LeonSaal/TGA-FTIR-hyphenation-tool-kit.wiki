@@ -1,6 +1,8 @@
-# Initilization
+# TG_IR
+## TG_IR(name, alias = 'load')
+Initializes object with either TG or IR data or both. All files to be read must be within a subdirectory of the path supplied in `settings.ini` under _dir_data_. The functions reading TG and IR-data are designed to work with the output of distinct devices, namely the TGA/DSC 3+ thermobalance (Mettler Toledo) and Nicolet iS50 FTIR-spectrometer (Thermo Scientic). For other devices, the code has to be modified accordingly. Further information can be found in 
 ## Parameters
-+ **name: str**. unique root name of measurement  
++ **name: str**. unique root name of measurement. 
 
 Optional:
 + **alias: str**. Default 'load'. Alias for measurement to show in plots. If default, tries to read alias from `Samplelog.xlsx`, except is the supplied _name_.
@@ -8,9 +10,9 @@ Optional:
 ___
 # Class variables
 Calibration data:
-## TG_IR.linreg: pandas.DataFrame
+### TG_IR.linreg: pandas.DataFrame
 
-## TG_IR.stats: pandas.DataFrame
+### TG_IR.stats: pandas.DataFrame
 
 ___
 # Instance variables
@@ -63,8 +65,8 @@ Optional:
 + **xlim: array-like**. Default [None,None]
 + **legend: boolean**. Default True
 
-Only for which in ['IR', 'DIR', 'cumsum', 'IR_to_DTG']
-+ **gases: list**. Default []
+Only if which in ['IR', 'DIR', 'cumsum', 'IR_to_DTG']
++ **gases: list**. Default []. Select subset of gases found in columns of TG_IR.ir.
 
 ## `TG_IR.fit`
 ### TG_IR.fit(self, reference, tol_c = 30, tol_hwhm = 95, T_max = None, plot = True, func = multi_gauss, y_axis = 'orig', save = True)
@@ -89,7 +91,7 @@ Optional:
 + **overwrite: boolean**. Default False
 
 ## `TG_IR.calibrate`
-### TG_IR.calibrate()
+### TG_IR.calibrate(plot = False, mode = 'load', method = 'max')
 ### Parameters
 + **plot: boolean**. Default False
 + **mode: {'load', 'recalibrate'}**. Default 'load'
