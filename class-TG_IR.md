@@ -92,13 +92,16 @@ Optional:
 Save content of object as serialized pickle file or in an excel spreadsheet. Either way, TG_IR.info is written in `Samplelog.xlsx`. 
 ### Parameters
 Optional:
-+ **how: {'pickle', 'excel'}**. Default 'pickle'. File output. If 'pickle', file cannot be read by humans but can be easily de-serialized as a TG_IR object by specifying mode = 'pickle' during [initialization](https://github.com/LeonSaal/TG_IR/wiki/class-TG_IR#tg_ir).
-+ **update_all: boolean**. Default False
-+ **overwrite: boolean**. Default False
++ **how: {'pickle', 'excel'}**. Default 'pickle'. File output. If 'pickle', file cannot be read by humans but can be easily de-serialized as a TG_IR object by specifying mode = 'pickle' during [initialization](https://github.com/LeonSaal/TG_IR/wiki/class-TG_IR#tg_ir). If 'excel', data is saved in an excel spreadsheet.
++ **update_all: boolean**. Default False. Option to update all information found in `Samplelog.xlsx`. May take some time, depending on lenght of log, as all files have to be reopened.
++ **overwrite: boolean**. Default False. Overwrite data in `Samplelog.xlsx` with information from TG_IR.info.
 
 ## `TG_IR.calibrate`
 ### TG_IR.calibrate(plot = False, mode = 'load', method = 'max')
+Calibrate IR by either loading provided data or recalibrating with TG and IR data from the decomposition of anorganic solids. 
 ### Parameters
-+ **plot: boolean**. Default False
 + **mode: {'load', 'recalibrate'}**. Default 'load'
-+ **method: {'max', 'co_oxi', 'mlr'}**. Default 'max'
++ **plot: {boolean,'residual'}**. Default False. If True and mode = 'load', show calibration straights. If mode = 'recalibrate', show integration limits. If 'residual', show straights and residual plots. 
+
+If mode = 'recalibrate':
++ **method: {'max', 'co_oxi', 'mlr'}**. Default 'max'. Method to use for calibration. 
