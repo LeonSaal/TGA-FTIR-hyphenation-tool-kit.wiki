@@ -1,10 +1,11 @@
 # TG_IR
 ## TG_IR(name, alias = 'load')
-Initializes object with either TG or IR data or both. All files to be read must be within a subdirectory of the path supplied in `settings.ini` under _dir_data_. The functions reading TG and IR-data are designed to work with the output of distinct devices, namely the TGA/DSC 3+ thermobalance (Mettler Toledo) and Nicolet iS50 FTIR-spectrometer (Thermo Scientic). For other devices, the code has to be modified accordingly. Further information can be found on the page on [Adaption](https://github.com/LeonSaal/TG_IR/wiki/Adaption).
+Initializes object with either TG or IR data or both.  The functions reading TG and IR-data are designed to work with the output of distinct devices, namely the TGA/DSC 3+ thermobalance (Mettler Toledo) and Nicolet iS50 FTIR-spectrometer (Thermo Scientic). For other devices, the code has to be modified accordingly. Further information can be found on the page on [adaption](https://github.com/LeonSaal/TG_IR/wiki/Adaption).
 ## Parameters
 + **name: str**. Unique root name of measurement. 
 
 Optional:
++ **mode: {'construct', 'pickle'}**. Default 'construct'. If 'construct', object is initialized with raw data from measurement. All files to be read must be within a subdirectory of the path supplied in `settings.ini` under _dir_data_. If 'pickle', object is de-serialized from pickle file.
 + **alias: str**. Default 'load'. Alias for measurement to show in plots. If default, tries to read alias from `Samplelog.xlsx`, except is the supplied _name_.
 
 ___
@@ -13,7 +14,7 @@ Optional:
 ## Calibration data:
 + **TG_IR.linreg: pandas.DataFrame**. Contains characteristic values for the calibrated gases, such as 'slope' and 'intercept'.
 + **TG_IR.stats: pandas.DataFrame**. Contains statistical parameters regarding the linear regression, such as _LOD_ and _LOQ_.
-
+For more information visit the page on [calibration](https://github.com/LeonSaal/TG_IR/wiki/Calibration)
 
 ___
 # Instance variables
@@ -43,7 +44,7 @@ ___
 # Methods
 ## `TG_IR.corr`
 ### TG_IR.corr(self, reference, **kwargs)
-Corrects raw data with data from reference measurement. For more information visit the page on the [Correction of raw data](https://github.com/LeonSaal/TG_IR/wiki/Correction-of-raw-data). From the corrected data, the drying point is derived and the total amount of released gases is calculated. TG_IR.info is expanded by the keywords:
+Corrects raw data with data from reference measurement. For more information visit the page on the [correction of raw data](https://github.com/LeonSaal/TG_IR/wiki/Correction-of-raw-data). From the corrected data, the drying point is derived and the total amount of released gases is calculated. TG_IR.info is expanded by the keywords:
 +
 
 ### Parameters
@@ -63,33 +64,35 @@ Different plotting options for TG, IR or combined data.
 Optional:
 + **save: boolean**. default False. Saving of Figure. Resolution can be modified in `settings.ini` in the section [plotting] under 'DPI'.
 +** x_axis: {'Ts', 't'}**. Default 'Ts'. x-axis can be either sample temperature or measurement time.
-+ **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values normalized on the reference mass. If which = 'IR'
-+ **ylim: array-like**. Default [None,None]
-+ **xlim: array-like**. Default [None,None]
-+ **legend: boolean**. Default True
++ **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values normalized on the reference mass. If which = 'IR', calibration is required.
++ **ylim: array-like**. Default [None,None]. Set limits of y-Axis. None leaves limit unchanged.
++ **xlim: array-like**. Default [None,None]. Set limits of x-Axis. None leaves limit unchanged.
++ **legend: boolean**. Default True. Show legend.
 
 Only if which in ['IR', 'DIR', 'cumsum', 'IR_to_DTG']
 + **gases: list**. Default []. Select subset of gases found in columns of TG_IR.ir.
 
 ## `TG_IR.fit`
 ### TG_IR.fit(self, reference, tol_c = 30, tol_hwhm = 95, T_max = None, plot = True, func = multi_gauss, y_axis = 'orig', save = True)
+Perform deconvolution of IR data. For more information visit page on [deconvolution](https://github.com/LeonSaal/TG_IR/wiki/Deconvolution).
 ### Parameters
-+ reference: str
++ **reference: str**. Acronym of reference found in first column of `Initial_center.xlsx`. Used to define number and name of peaks to fit each gas as well as their initial center.
 
 Optional:
-+ **tol_c: float**. Default 30
-+ **tol_hwhm: float**. Default 95
-+ **T_max: float or None**. Default None
-+ **plot: boolean**. Default True
-+ **func: callable**. Default fit.multi_gauss
-+ **y_axis: {'orig', 'rel'}**. Default 'orig'
-+ **save: boolean**. Default True
++ **tol_c: float**. Default 30. Boundary for peak center given as interval around initial value.
++ **tol_hwhm: float**. Default 95. Upper Boundary for peak width at half height (HWHM).
++ **T_max: float or None**. Default None. Upper boundary for temperature.
++ **plot: boolean**. Default True. Show plot of deconvolution result.
++ **func: callable**. Default multi_gauss. Model function to fit IR data. Default is sum of gaussian functions.
++ **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values in molar amounts, where calibration is required.
++ **save: boolean**. Default True. Save results of fit in subdirectory of directory defined in `settings.ini` section [paths] under _dir_fitting_.
 
 ## `TG_IR.save`
 ### TG_IR.save(self, how = 'pickle', update_all = False, overwrite = False)
+Save content of object as serialized pickle file or in an excel spreadsheet. Either way, TG_IR.info is written in `Samplelog.xlsx`. 
 ### Parameters
 Optional:
-+ **how: {'pickle', 'excel'}**. Default 'pickle'
++ **how: {'pickle', 'excel'}**. Default 'pickle'. File output. If 'pickle', file cannot be read by humans but can be easily de-serialized as a TG_IR object by specifying mode = 'pickle' during initialization.
 + **update_all: boolean**. Default False
 + **overwrite: boolean**. Default False
 
