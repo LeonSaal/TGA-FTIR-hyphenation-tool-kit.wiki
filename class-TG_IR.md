@@ -9,9 +9,11 @@ Optional:
 
 ___
 # Class variables
+Optional:
 ## Calibration data:
 + **TG_IR.linreg: pandas.DataFrame**. Contains characteristic values for the calibrated gases, such as 'slope' and 'intercept'.
 + **TG_IR.stats: pandas.DataFrame**. Contains statistical parameters regarding the linear regression, such as _LOD_ and _LOQ_.
+
 
 ___
 # Instance variables
@@ -50,17 +52,18 @@ Corrects raw data with data from reference measurement. For more information vis
 Optional:
 + **how: {'h2o', 'mass', float, None}**. default 'h2o'. Method to determine the dry point of the sample. If 'h2o', the dry point is derived from the water peak between 50 and 200 °C. Similar with 'mass', the dry point is derived from DTG. If a float is supplied, the value is interpreted as the dry temperature. If the sample is expected to be dry in the first place, None should be supplied.  
 + **plot: boolean**. default False. Show plots with data after and prior to correction as well as the determination of the dry point.
-+ **ref_mass: {'sample_mass', 'dry_mass', 'final_mass', None}**. default None.
++ **ref_mass: {'sample_mass', 'dry_mass', 'final_mass', None}**. default None. Reference mass to calculated the relative mass steps. If None, TG_IR.info['reference_mass'] is used.
 
 ## `TG_IR.plot`
 ### TG_IR.plot(self, which, save = False, x_axis = 'Ts', y_axis = 'orig', ylim = [None,None], xlim = [None,None], legend = False, gases = [])
+Different plotting options for TG, IR or combined data. 
 ### Parameters
-+ **which: {'IR', 'DIR', 'cumsum', 'IR_to_DTG', 'TG', 'heat_flow'}**
++ **which: {'IR', 'DIR', 'cumsum', 'IR_to_DTG', 'TG', 'heat_flow'}**. Plot to show. 'IR' for IR data, 'DIR' for first derivative of IR data, 'cumsum' for cumulative IR data, 'TG' for TG data, 'heat_flow' for heat_flow data and 'IR_to_DTG' for comparison of DTG with DTG reconstructed from IR data.
 
 Optional:
-+ **save: boolean**. default False
-+** x_axis: {'Ts', 't'}**. Default 'Ts'
-+ **y_axis: {'orig', 'rel'}**. Default 'orig'
++ **save: boolean**. default False. Saving of Figure. Resolution can be modified in `settings.ini` in the section [plotting] under 'DPI'.
++** x_axis: {'Ts', 't'}**. Default 'Ts'. x-axis can be either sample temperature or measurement time.
++ **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values normalized on the reference mass. If which = 'IR'
 + **ylim: array-like**. Default [None,None]
 + **xlim: array-like**. Default [None,None]
 + **legend: boolean**. Default True
