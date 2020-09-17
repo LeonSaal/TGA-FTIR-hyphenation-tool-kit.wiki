@@ -18,26 +18,27 @@ ___
 
 ___
 # Methods
-## `corr(self,baseline,**kwargs)`
+## `TG_IR.corr`
+### `TG_IR.corr(self, baseline, **kwargs)`
 
 ### Parameters
 + **baseline: str**.
-+ **how: {'h2o','mass',None} or float**. default 'h2o'
++ **how: {'h2o', 'mass', None} or float**. default 'h2o'
 + **plot: boolean**. default False
 + **ref_mass: {'sample_mass','dry_mass','final_mass',None}**. default=None
 ## `.plot()`
 ### Parameters
-+ **which: {'IR','DIR','cumsum','IR_to_DTG','TG','heat_flow'}**
++ **which: {'IR', 'DIR', 'cumsum', 'IR_to_DTG', 'TG', 'heat_flow'}**
 
 optional:
 + **save: boolean**. default False
-+** x_axis: {'Ts','t'}**. Default 'Ts'
-+ **y_axis: {'orig','rel'}**. Default 'orig'
++** x_axis: {'Ts', 't'}**. Default 'Ts'
++ **y_axis: {'orig', 'rel'}**. Default 'orig'
 + **ylim: array-like**. Default [None,None]
 + **xlim: array-like**. Default [None,None]
 + **legend: boolean**. Default True
 
-only for which in ['IR','DIR','cumsum','IR_to_DTG']
+only for which in ['IR', 'DIR', 'cumsum', 'IR_to_DTG']
 + **gases: list**. Default []
 
 ## `.fit()`
@@ -63,5 +64,5 @@ optional:
 ## `.calibrate()`
 ### Parameters
 + **plot: boolean**. Default False
-+ **mode: {'load','recalibrate'}**. Default 'load'
-+ **method: {'max','co_oxi','mlr'}**. Default 'max'
++ **mode: {'load', 'recalibrate'}**. Default 'load'
++ **method: {'max', 'co_oxi', 'mlr'}**. Default 'max'
