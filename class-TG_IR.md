@@ -5,7 +5,7 @@ Initializes object with either TG or IR data or both.  The functions reading TG 
 + **name: str**. Unique root name of measurement. 
 
 Optional:
-+ **mode: {'construct', 'pickle'}**. Default 'construct'. If 'construct', object is initialized with raw data from measurement. All files to be read must be within a subdirectory of the path supplied in `settings.ini` under _dir_data_. If 'pickle', object is de-serialized from pickle file. Is complementary to TG_IR.save(how = 'pickle')
++ **mode: {'construct', 'pickle'}**. Default 'construct'. If 'construct', object is initialized with raw data from measurement. All files to be read must be within a subdirectory of the path supplied in `settings.ini` under _dir_data_. If 'pickle', object is de-serialized from pickle file. Is complementary to [TG_IR.save](https://github.com/LeonSaal/TG_IR/wiki/class-TG_IR#tg_irsave)(how = 'pickle')
 + **alias: str**. Default 'load'. Alias for measurement to show in plots. If default, tries to read alias from `Samplelog.xlsx`, except is the supplied _name_.
 
 ___
