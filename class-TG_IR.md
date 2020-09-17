@@ -1,36 +1,61 @@
 # Initilization
-## Arguments
-+ name: root name for measurement  
-
 ## Parameters
-+ **alias: str, default='load'**. Alias for measurement to show in plots. If default, tries to read alias from `Samplelog.xlsx`, except is the supplied _name_.
++ **name: str**. unique root name of measurement  
+
+Optional:
++ **alias: str**. Default 'load'. Alias for measurement to show in plots. If default, tries to read alias from `Samplelog.xlsx`, except is the supplied _name_.
 
 ___
 # Class variables
-## `.linreg`
-## `.stats`
+Calibration data:
+## TG_IR.linreg: pandas.DataFrame
+
+## TG_IR.stats: pandas.DataFrame
 
 ___
 # Instance variables
-## `.info`
-## `.tga`
-## `.ir`
+## TG_IR.info: dict
+### keywords
++ name: str
++ alias: str
++ sample_mass: float
++ reference_mass: str
+
+## TG_IR.tga: pandas.DataFrame
+Contains TG-data.
+
+Columns:
++ t
++ Ts
++ mass
+
+## TG_IR.ir: pandas.DataFrame
+Contains IR-data.
+
+Columns:
++ t
++ Ts
++ gases
 
 ___
 # Methods
 ## `TG_IR.corr`
-### `TG_IR.corr(self, baseline, **kwargs)`
+### TG_IR.corr(self, baseline, **kwargs)
 
 ### Parameters
 + **baseline: str**.
+
+Optional:
 + **how: {'h2o', 'mass', None} or float**. default 'h2o'
 + **plot: boolean**. default False
-+ **ref_mass: {'sample_mass','dry_mass','final_mass',None}**. default=None
-## `.plot()`
++ **ref_mass: {'sample_mass', 'dry_mass', 'final_mass', None}**. default=None
+
+## `TG_IR.plot`
+### TG_IR.plot(self, which, save = False, x_axis = 'Ts', y_axis = 'orig', ylim = [None,None], xlim = [None,None], legend = False, gases = [])
 ### Parameters
 + **which: {'IR', 'DIR', 'cumsum', 'IR_to_DTG', 'TG', 'heat_flow'}**
 
-optional:
+Optional:
 + **save: boolean**. default False
 +** x_axis: {'Ts', 't'}**. Default 'Ts'
 + **y_axis: {'orig', 'rel'}**. Default 'orig'
@@ -38,14 +63,15 @@ optional:
 + **xlim: array-like**. Default [None,None]
 + **legend: boolean**. Default True
 
-only for which in ['IR', 'DIR', 'cumsum', 'IR_to_DTG']
+Only for which in ['IR', 'DIR', 'cumsum', 'IR_to_DTG']
 + **gases: list**. Default []
 
-## `.fit()`
+## `TG_IR.fit`
+### TG_IR.fit(self, reference, tol_c = 30, tol_hwhm = 95, T_max = None, plot = True, func = multi_gauss, y_axis = 'orig', save = True)
 ### Parameters
 + reference: str
 
-optional:
+Optional:
 + **tol_c: float**. Default 30
 + **tol_hwhm: float**. Default 95
 + **T_max: float or None**. Default None
@@ -54,14 +80,16 @@ optional:
 + **y_axis: {'orig', 'rel'}**. Default 'orig'
 + **save: boolean**. Default True
 
-## `.save()`
+## `TG_IR.save`
+### TG_IR.save(self, how = 'pickle', update_all = False, overwrite = False)
 ### Parameters
-optional:
-+ **how: {'obj', 'excel'}**. Default 'obj'
+Optional:
++ **how: {'pickle', 'excel'}**. Default 'pickle'
 + **update_all: boolean**. Default False
 + **overwrite: boolean**. Default False
 
-## `.calibrate()`
+## `TG_IR.calibrate`
+### TG_IR.calibrate()
 ### Parameters
 + **plot: boolean**. Default False
 + **mode: {'load', 'recalibrate'}**. Default 'load'
