@@ -1,6 +1,6 @@
 # TG_IR
 ## TG_IR(name, alias = 'load')
-Initializes object with either TG or IR data or both. All files to be read must be within a subdirectory of the path supplied in `settings.ini` under _dir_data_. The functions reading TG and IR-data are designed to work with the output of distinct devices, namely the TGA/DSC 3+ thermobalance (Mettler Toledo) and Nicolet iS50 FTIR-spectrometer (Thermo Scientic). For other devices, the code has to be modified accordingly. Further information can be found in 
+Initializes object with either TG or IR data or both. All files to be read must be within a subdirectory of the path supplied in `settings.ini` under _dir_data_. The functions reading TG and IR-data are designed to work with the output of distinct devices, namely the TGA/DSC 3+ thermobalance (Mettler Toledo) and Nicolet iS50 FTIR-spectrometer (Thermo Scientic). For other devices, the code has to be modified accordingly. Further information can be found on the page on [Adaption](https://github.com/LeonSaal/TG_IR/wiki/Adaption).
 ## Parameters
 + **name: str**. unique root name of measurement. 
 
