@@ -1,0 +1,1 @@
+For TG, a buoyancy blank value from an empty crucible is subtracted. For IR 
