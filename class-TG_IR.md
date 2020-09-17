@@ -9,31 +9,29 @@ Optional:
 
 ___
 # Class variables
-Calibration data:
-### TG_IR.linreg: pandas.DataFrame
-
-### TG_IR.stats: pandas.DataFrame
+## Calibration data:
++ **TG_IR.linreg: pandas.DataFrame**. Contains characteristic values for the calibrated gases, such as 'slope' and 'intercept'.
++ **TG_IR.stats: pandas.DataFrame**. Contains statistical parameters regarding the linear regression, such as _LOD_ and _LOQ_.
 
 ___
 # Instance variables
-## TG_IR.info: dict
+## TG_IR.info: dict 
+Contains information on the sample as well as characteristic masses or total released gases.
 ### keywords
-+ name: str
-+ alias: str
-+ sample_mass: float
-+ reference_mass: str
++ **name: str**. See initialization.
++ **alias: str**. See initialization.
++ **sample_mass: float**. Initial mass.
++ **reference_mass: str**. Mass used to normalize data e.g. 'sample_mass'.
 
 ## TG_IR.tga: pandas.DataFrame
-Contains TG-data.
-
+Contains TG-data in tabular form. 
 Columns:
 + t
 + Ts
 + mass
 
 ## TG_IR.ir: pandas.DataFrame
-Contains IR-data.
-
+Contains IR-data in tabular form. 
 Columns:
 + t
 + Ts
@@ -43,6 +41,7 @@ ___
 # Methods
 ## `TG_IR.corr`
 ### TG_IR.corr(self, baseline, **kwargs)
+Corrects raw data with data from reference measurement. 
 
 ### Parameters
 + **baseline: str**.
