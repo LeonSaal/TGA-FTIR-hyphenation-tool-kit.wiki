@@ -1,4 +1,6 @@
-# TG_IR
+The `TG_IR` class is the core of this project, that unites all he necessary funcionality.
+
+# Initialization
 ## TG_IR(name, mode = 'construct', alias = 'load')
 Initializes object with either TG or IR data or both.  The functions reading TG and IR-data are designed to work with the output of distinct devices, namely the TGA/DSC 3+ thermobalance (Mettler Toledo) and Nicolet iS50 FTIR-spectrometer (Thermo Scientic). For other devices, the code has to be modified accordingly. Further information can be found on the page on [adaption](https://github.com/LeonSaal/TG_IR/wiki/Adaption).
 ## Parameters
@@ -92,7 +94,7 @@ Optional:
 Save content of object as serialized pickle file or in an excel spreadsheet. Either way, TG_IR.info is written in `Samplelog.xlsx`. 
 ### Parameters
 Optional:
-+ **how: {'pickle', 'excel'}**. Default 'pickle'. File output. If 'pickle', file cannot be read by humans but can be easily de-serialized as a TG_IR object by specifying mode = 'pickle' during [initialization](https://github.com/LeonSaal/TG_IR/wiki/class-TG_IR#tg_ir). If 'excel', data is saved in an excel spreadsheet.
++ **how: {'pickle', 'excel'}**. Default 'pickle'. File output. If 'pickle', file cannot be read by humans but can be easily de-serialized as a TG_IR object by specifying mode = 'pickle' during [initialization](https://github.com/LeonSaal/TG_IR/wiki/class-TG_IR#initialization). If 'excel', data is saved in an excel spreadsheet.
 + **update_all: boolean**. Default False. Option to update all information found in `Samplelog.xlsx`. May take some time, depending on lenght of log, as all files have to be reopened.
 + **overwrite: boolean**. Default False. Overwrite data in `Samplelog.xlsx` with information from TG_IR.info.
 
@@ -105,3 +107,5 @@ Calibrate IR by either loading provided data or recalibrating with TG and IR dat
 
 If mode = 'recalibrate':
 + **method: {'max', 'co_oxi', 'mlr'}**. Default 'max'. Method to use for calibration. 
+
+_A showcase can be found on the [example](https://github.com/LeonSaal/TG_IR/wiki/Example) page._
