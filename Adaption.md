@@ -8,11 +8,11 @@ These functions are located as follows:
 The functions read_TGA() in TGA.py  has to be modified in such way, that it returns a pandas DataFrame with following columns in the given order:
 + 'time' in seconds
 + 'sample_temp' in °C
++ 'reference_temp' in °C
 + 'sample_mass' in mg
 
 Optional:
 + 'heat_flow' in mW
-+ 'reference_temp' in °C
 
 The functions read_FTIR() in FTIR.py  has to be modified in such way, that it returns a pd.DataFrame with following columns in the given order:
 + 'time' in seconds
