@@ -35,15 +35,15 @@ For IR data:
 ## TG_IR.tga: pandas.DataFrame
 Contains TG-data in tabular form. 
 Columns:
-+ t
-+ Ts
++ time
++ sample_temp
 + mass
 
 ## TG_IR.ir: pandas.DataFrame
 Contains IR-data in tabular form. 
 Columns:
-+ t
-+ Ts
++ time
++ sample_temp
 + gases
 
 ___
@@ -75,14 +75,14 @@ Optional:
 + **ref_mass: {'sample_mass', 'dry_mass', 'final_mass', None}**. default None. Reference mass to calculated the relative mass steps. If None, TG_IR.info['reference_mass'] is used.
 
 ## `TG_IR.plot`
-### TG_IR.plot(self, which, save = False, x_axis = 'Ts', y_axis = 'orig', ylim = [None,None], xlim = [None,None], legend = False, gases = [])
+### TG_IR.plot(self, which, save = False, x_axis = 'sample_temp', y_axis = 'orig', ylim = [None,None], xlim = [None,None], legend = False, gases = [])
 Different plotting options for TG, IR or combined data. 
 ### Parameters
 + **which: {'IR', 'DIR', 'cumsum', 'IR_to_DTG', 'TG', 'heat_flow'}**. Plot to show. 'IR' for IR data, 'DIR' for first derivative of IR data, 'cumsum' for cumulative IR data, 'TG' for TG data, 'heat_flow' for heat_flow data and 'IR_to_DTG' for comparison of DTG with DTG reconstructed from IR data.
 
 Optional:
 + **save: boolean**. default False. Saving of Figure. Resolution can be modified in `settings.ini` in the section [plotting] under 'DPI'.
-+ ** x_axis: {'Ts', 't'}**. Default 'Ts'. x-axis can be either sample temperature or measurement time.
++ ** x_axis: {'sample_temp', 'time'}**. Default 'sample_temp'. x-axis can be either sample temperature or measurement time.
 + **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values normalized on the reference mass. If which = 'IR', calibration is required.
 + **ylim: array-like**. Default [None,None]. Set limits of y-Axis. None leaves limit unchanged.
 + **xlim: array-like**. Default [None,None]. Set limits of x-Axis. None leaves limit unchanged.
