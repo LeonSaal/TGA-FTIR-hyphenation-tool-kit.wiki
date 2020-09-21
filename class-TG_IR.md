@@ -54,12 +54,12 @@ Corrects raw data with data from reference measurement. For more information vis
 + **reference: str**
 
 For TG data:
-+ **dry_mass: float**: dry mass of sample if how != None.
-+ **dry_temp: float**: dry temperature of sample if how != None.
-+ **dry_time: float**: dry time of sample in __s__ if how != None.
-+ **final_mass: float**: final mass of sample
-+ **ml_'step': float**: mass loss for each step of the measurement, e.g. drying step and different method gases.
-+ **rel_ml_'step': float**: relative mass loss for each step of the measurement, e.g. drying step and different method gases. See description of parameter 'ref_mass'.
++ **dry_mass: float**. Dry mass of sample if how != None.
++ **dry_temp: float**. Dry temperature of sample if how != None.
++ **dry_time: float**. Dry time of sample in __s__ if how != None.
++ **final_mass: float**. Final mass of sample
++ **ml_'step': float**. Mass loss for each step of the measurement, e.g. drying step and different method gases.
++ **rel_ml_'step': float**. Relative mass loss for each step of the measurement, e.g. drying step and different method gases. See description of parameter 'ref_mass'.
  
 + **area_'gas': float** for each gas in IR Data
 If calibration data is supplied:
