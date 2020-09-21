@@ -2,7 +2,7 @@ The functions reading TG and IR-data are designed to work with the output of dis
 These functions are located as follows:
 + TGA_FTIR_tools
    + input_output
-   + TGA.py
-   + FTIR.py
+      + TGA.py
+      + FTIR.py
 
  
