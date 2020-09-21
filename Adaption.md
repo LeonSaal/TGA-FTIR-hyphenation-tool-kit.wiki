@@ -18,4 +18,4 @@ The functions read_FTIR() in FTIR.py  has to be modified in such way, that it re
 + 'time' in seconds
 + 'gas' for each gas in lower case characters
 
-For most cases it should suffice to change the parameters of the function pd.read_csv(). See the [Pandas documentation](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_csv.html).
+_For most cases it should suffice to change the parameters of the function pd.read_csv(). See the [Pandas documentation](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_csv.html)._
