@@ -14,6 +14,6 @@ Optional:
 + 'heat_flow' in mW
 + 'reference_temp' in °C
 
-The functions read_TGA() in TGA.py  has to be modified in such way, that it returns a pandas DataFrame with following columns in the given order:
+The functions read_FTIR() in FTIR.py  has to be modified in such way, that it returns a pandas DataFrame with following columns in the given order:
 + 'time' in seconds
 + 'gas' for each gas in lower case characters
