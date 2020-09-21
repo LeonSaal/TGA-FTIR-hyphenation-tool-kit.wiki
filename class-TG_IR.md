@@ -29,6 +29,9 @@ Contains information on the sample as well as characteristic masses or total rel
 + **sample_mass: float**. Initial mass.
 + **reference_mass: str**. Mass used to normalize data e.g. 'sample_mass'.
 
+For IR data:
++ **gases**
+
 ## TG_IR.tga: pandas.DataFrame
 Contains TG-data in tabular form. 
 Columns:
@@ -48,7 +51,20 @@ ___
 ## `TG_IR.corr`
 ### TG_IR.corr(self, reference, **kwargs)
 Corrects raw data with data from reference measurement. For more information visit the page on the [correction of raw data](https://github.com/LeonSaal/TG_IR/wiki/Correction-of-raw-data). From the corrected data, the drying point is derived and the total amount of released gases is calculated. TG_IR.info is expanded by the keywords:
-+
++ **reference: str**
+
+For TG data:
++ **dry_mass: float**: dry mass of sample if how != None.
++ **dry_temp: float**: dry temperature of sample if how != None.
++ **dry_time: float**: dry time of sample in __s__ if how != None.
++ **final_mass: float**: final mass of sample
++ **ml_'step': float**: mass loss for each step of the measurement, e.g. drying step and different method gases.
++ **rel_ml_'step': float**: relative mass loss for each step of the measurement, e.g. drying step and different method gases. See description of parameter 'ref_mass'.
+ 
++ **area_'gas': float** for each gas in IR Data
+If calibration data is supplied:
++ **mmol_'gas': float** for each gas in IR Data
++ **mmol_'element': float** for each element in gases in IR data
 
 ### Parameters
 + **reference: str**.  Unique root name of reference measurement. 
@@ -66,7 +82,7 @@ Different plotting options for TG, IR or combined data.
 
 Optional:
 + **save: boolean**. default False. Saving of Figure. Resolution can be modified in `settings.ini` in the section [plotting] under 'DPI'.
-+** x_axis: {'Ts', 't'}**. Default 'Ts'. x-axis can be either sample temperature or measurement time.
++ ** x_axis: {'Ts', 't'}**. Default 'Ts'. x-axis can be either sample temperature or measurement time.
 + **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values normalized on the reference mass. If which = 'IR', calibration is required.
 + **ylim: array-like**. Default [None,None]. Set limits of y-Axis. None leaves limit unchanged.
 + **xlim: array-like**. Default [None,None]. Set limits of x-Axis. None leaves limit unchanged.
