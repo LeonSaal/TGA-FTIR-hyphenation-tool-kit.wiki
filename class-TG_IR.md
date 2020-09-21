@@ -91,12 +91,11 @@ Optional:
 + **save: boolean**. Default True. Save results of fit in subdirectory of directory defined in `settings.ini` section [paths] under _dir_fitting_.
 
 ## `TG_IR.save`
-### TG_IR.save(self, how = 'pickle', update_all = False, overwrite = False)
+### TG_IR.save(self, how = 'pickle', overwrite = False)
 Save content of object as serialized pickle file or in an excel spreadsheet. Either way, TG_IR.info is written in `Samplelog.xlsx`. 
 ### Parameters
 Optional:
 + **how: {'pickle', 'excel'}**. Default 'pickle'. File output. If 'pickle', file cannot be read by humans but can be easily de-serialized as a TG_IR object by specifying mode = 'pickle' during [initialization](https://github.com/LeonSaal/TG_IR/wiki/class-TG_IR#initialization). If 'excel', data is saved in an excel spreadsheet.
-+ **update_all: boolean**. Default False. Option to update all information found in `Samplelog.xlsx`. May take some time, depending on lenght of log, as all files have to be reopened.
 + **overwrite: boolean**. Default False. Overwrite data in `Samplelog.xlsx` with information from TG_IR.info.
 
 ## `TG_IR.calibrate`
