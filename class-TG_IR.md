@@ -120,4 +120,4 @@ Calibrate IR by either loading provided data or recalibrating with TG and IR dat
 + **plot: {boolean,'residual'}**. Default False. If True and mode = 'load', show calibration straights. If mode = 'recalibrate', show integration limits. If 'residual', show straights and residual plots. 
 
 If mode = 'recalibrate':
-+ **method: {'max', 'co_oxi', 'mlr'}**. Default 'max'. Method to use for calibration. 
++ **method: {'max', 'co_oxi', 'mlr', 'iter'}**. Default 'max'. Method to use for calibration. 
