@@ -1,4 +1,6 @@
-Welcome to the TG_IR wiki!
+# !! Under Conctsruction !!
+
+visit the site on the [TG_IR](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR) class for most information.
 
 # Description
 
