@@ -1,5 +1,5 @@
 # TGA-FTIR-hyphenation-tool-kit
-A package for handling hyphenated TGA and FTIR data. Includes basic [plotting](https://github.com/LeonSaal/TG_IR/wiki/class-TG_IR#tg_irplotting) as well as as advanced [deconvolution](https://github.com/LeonSaal/TG_IR/wiki/Deconvolution) of FTIR data.
+A package for handling hyphenated TGA and FTIR data. Includes basic [plotting](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#tg_irplot) as well as as advanced [deconvolution](https://github.com/LeonSaal/TG_IR/wiki/Deconvolution) of FTIR data.
 
 
 # !! Under Construction !!
