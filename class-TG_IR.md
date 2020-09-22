@@ -92,14 +92,12 @@ Only if which in ['IR', 'DIR', 'cumsum', 'IR_to_DTG']
 + **gases: list**. Default []. Select subset of gases found in columns of TG_IR.ir.
 
 ## `TG_IR.fit`
-### TG_IR.fit(self, reference, tol_c = 30, tol_hwhm = 95, T_max = None, plot = True, func = multi_gauss, y_axis = 'orig', save = True)
+### TG_IR.fit(self, reference, T_max = None, plot = True, func = multi_gauss, y_axis = 'orig', save = True)
 Perform deconvolution of IR data. For more information visit page on [deconvolution](https://github.com/LeonSaal/TG_IR/wiki/Deconvolution).
 ### Parameters
 + **reference: str**. Acronym of reference found in first column of `Initial_center.xlsx`. Used to define number and name of peaks to fit each gas as well as their initial center.
 
 Optional:
-+ **tol_c: float**. Default 30. Boundary for peak center given as interval around initial value.
-+ **tol_hwhm: float**. Default 95. Upper Boundary for peak width at half height (HWHM).
 + **T_max: float or None**. Default None. Upper boundary for temperature.
 + **plot: boolean**. Default True. Show plot of deconvolution result.
 + **func: callable**. Default multi_gauss. Model function to fit IR data. Default is sum of gaussian functions.
