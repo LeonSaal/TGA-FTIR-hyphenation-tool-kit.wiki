@@ -49,7 +49,7 @@ Columns:
 ___
 # Methods
 ## `TG_IR.corr`
-### TG_IR.corr(self, reference, **kwargs)
+### TG_IR.corr(self, reference, how = 'h2o', plot = False, ref_mass = None)
 Corrects raw data with data from reference measurement. For more information visit the page on the [correction of raw data](https://github.com/LeonSaal/TG_IR/wiki/Correction-of-raw-data). From the corrected data, the drying point is derived and the total amount of released gases is calculated. TG_IR.info is expanded by the keywords:
 + **reference: str**
 
@@ -89,7 +89,7 @@ Optional:
 + **legend: boolean**. Default True. Show legend.
 
 Only if which in ['IR', 'DIR', 'cumsum', 'IR_to_DTG']
-+ **gases: list**. Default []. Select subset of gases found in columns of TG_IR.ir.
++ **gases: list**. Default []. If default, show all gases in IR data. Else select subset of gases found in columns of TG_IR.ir.
 
 ## `TG_IR.fit`
 ### TG_IR.fit(self, reference, T_max = None, plot = True, func = multi_gauss, y_axis = 'orig', save = True)
@@ -114,10 +114,13 @@ Optional:
 
 ## `TG_IR.calibrate`
 ### TG_IR.calibrate(plot = False, mode = 'load', method = 'max')
-Calibrate IR by either loading provided data or recalibrating with TG and IR data from the decomposition of anorganic solids. For more information, visit page on [calibration](https://github.com/LeonSaal/TG_IR/wiki/Calibration).
+Calibrate IR by either loading provided data or recalibrating with TG and IR data from the decomposition of anorganic solids as described by [Gabriela Hotová and Václav Slovák](https://www.sciencedirect.com/science/article/abs/pii/S004060311630034X).
 ### Parameters
-+ **mode: {'load', 'recalibrate'}**. Default 'load'
++ **mode: {'load', 'recalibrate'}**. Default 'load'. Tries to load calibration data located under _'dir_calibration'_ in the `settings.ini`. If none is found, you should 'recalibrate' and follow the instructions.
 + **plot: {boolean,'residual'}**. Default False. If True and mode = 'load', show calibration straights. If mode = 'recalibrate', show integration limits. If 'residual', show straights and residual plots. 
 
 If mode = 'recalibrate':
 + **method: {'max', 'co_oxi', 'iter'}**. Default 'max'. Method to use for calibration. 
+  + 'max': Assumes, that each of the supplied gases accounts solely for the mass loss of one decomposition step. Parallel release of other gases as well as side reactions are not considered.
+  + 'co_oxi': Assumes, that carbon monoxide is partly oxidized to carbon dioxide.
+  + 'iter': Accomdates for the parallel release of different gases during the same decomposition step and assumes, that the sum of released gases accounts for the mass loss during that decomposition step.
