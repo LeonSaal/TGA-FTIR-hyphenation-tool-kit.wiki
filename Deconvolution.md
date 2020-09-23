@@ -22,3 +22,5 @@ The other sheets of the file can be used to define individual initial values as 
 
 + The Boundaries for 'center' are set as an symmetric interval with the width 2 * tol_center around the initial values. 
    > E.g. supplying center_0 = 300, tol_center: 30 results in the interval [center_0 - tol_center, center_0 + tol_center] = [270, 330]
+
+**For all manually supplied parameters, __min_ < __0_ < __max_ must hold!**
