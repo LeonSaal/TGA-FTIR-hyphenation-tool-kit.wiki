@@ -49,7 +49,7 @@ Columns:
 ___
 # Methods
 ## `TG_IR.corr`
-### TG_IR.corr(self, reference, how = 'h2o', plot = False, ref_mass = None)
+### TG_IR.corr(self, reference = 'load', how = 'h2o', plot = False, ref_mass = None)
 Corrects raw data with data from reference measurement. For more information visit the page on the [correction of raw data](https://github.com/LeonSaal/TG_IR/wiki/Correction-of-raw-data). From the corrected data, the drying point is derived and the total amount of released gases is calculated. TG_IR.info is expanded by the keywords:
 + **reference: str**
 
@@ -67,7 +67,7 @@ If calibration data is supplied:
 + **mmol_'element': float** for each element in gases in IR data
 
 ### Parameters
-+ **reference: str**.  Unique root name of reference measurement. 
++ **reference: str**. Default 'load'  Unique root name of reference measurement. If default, tries to read reference from `Samplelog.xlsx`. 
 
 Optional:
 + **how: {'h2o', 'mass', float, None}**. default 'h2o'. Method to determine the dry point of the sample. If 'h2o', the dry point is derived from the water peak between 50 and 200 °C. Similar with 'mass', the dry point is derived from DTG. If a float is supplied, the value is interpreted as the dry temperature. If the sample is expected to be dry in the first place, None should be supplied.  
