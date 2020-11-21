@@ -9,5 +9,8 @@ visit the site on the [TG_IR](https://github.com/LeonSaal/TGA-FTIR-hyphenation-t
 # Description
 
 # Setup
+Unpack files from supplementary folder and rename package folder to "TGA_FTIR_tools" to yield the following folder structure:
++ __TGA_FTIR_tools__
 + settings.ini
-+ Folder structure
++ Fitting parameter.xlsx
+
