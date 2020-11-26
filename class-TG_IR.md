@@ -78,7 +78,7 @@ Optional:
 ### TG_IR.plot(self, which, save = False, x_axis = 'sample_temp', y_axis = 'orig', ylim = [None,None], xlim = [None,None], legend = False, gases = [])
 Different plotting options for TG, IR or combined data. 
 ### Parameters
-+ **which: {'IR', 'DIR', 'cumsum', 'IR_to_DTG', 'TG', 'heat_flow'}**. Plot to show. 'IR' for IR data, 'DIR' for first derivative of IR data, 'cumsum' for cumulative IR data, 'TG' for TG data, 'heat_flow' for heat_flow data and 'IR_to_DTG' for comparison of DTG with DTG reconstructed from IR data.
++ **which: {'TG', 'IR', 'DIR', 'cumsum', 'IR_to_DTG', 'heat_flow'}**. Plot to show. 'IR' for IR data, 'DIR' for first derivative of IR data, 'cumsum' for cumulative IR data, 'TG' for TG data, 'heat_flow' for heat_flow data and 'IR_to_DTG' for comparison of DTG with DTG reconstructed from IR data.
 
 Optional:
 + **save: boolean**. default False. Saving of Figure. Resolution can be modified in `settings.ini` in the section [plotting] under 'DPI'.
