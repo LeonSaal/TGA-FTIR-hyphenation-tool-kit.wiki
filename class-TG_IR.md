@@ -114,7 +114,7 @@ Optional:
 
 ## `TG_IR.calibrate`
 ### TG_IR.calibrate(plot = False, mode = 'load', method = 'max')
-Calibrate IR by either loading provided data or recalibrating with TG and IR data from the decomposition of inorganic solids as described by [Gabriela Hotová and Václav Slovák](https://www.sciencedirect.com/science/article/abs/pii/S004060311630034X).
+Calibrate IR by either loading provided data or recalibrating with TG and IR data from the decomposition of inorganic solids as described by [Gabriela Hotová and Václav Slovák](https://doi.org/10.1016/j.tca.2016.03.012).
 ### Parameters
 + **mode: {'load', 'recalibrate'}**. Default 'load'. Tries to load calibration data located under _'dir_calibration'_ in the `settings.ini`. If none is found, you should 'recalibrate' and follow the instructions.
 + **plot: {boolean,'residual'}**. Default False. If True and mode = 'load', show calibration straights. If mode = 'recalibrate', show integration limits. If 'residual', show straights and residual plots. 
