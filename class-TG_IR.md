@@ -95,7 +95,7 @@ Only if which in ['IR', 'DIR', 'cumsum', 'IR_to_DTG']
 ### TG_IR.fit(self, reference, T_max = None, plot = True, func = multi_gauss, y_axis = 'orig', save = True)
 Perform deconvolution of IR data. For more information visit page on [deconvolution](https://github.com/LeonSaal/TG_IR/wiki/Deconvolution).
 ### Parameters
-+ **reference: str**. Acronym of reference found in first column of `Fitting parameter.xlsx`. Used to define number and name of peaks to fit each gas as well as their initial center.
++ **reference: str**. Acronym of reference found in first column of `Fitting_parameter.xlsx`. Used to define number and name of peaks to fit each gas as well as their initial center.
 
 Optional:
 + **T_max: float or None**. Default None. Upper boundary for temperature.
