@@ -82,7 +82,7 @@ Different plotting options for TG, IR or combined data.
 
 Optional:
 + **save: boolean**. default False. Saving of Figure. Resolution can be modified in `settings.ini` in the section [plotting] under 'DPI'.
-+ ** x_axis: {'sample_temp', 'time'}**. Default 'sample_temp'. x-axis can be either sample temperature or measurement time.
++ **x_axis: {'sample_temp', 'time'}**. Default 'sample_temp'. x-axis can be either sample temperature or measurement time.
 + **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values normalized on the reference mass. If which = 'IR', calibration is required.
 + **ylim: array-like**. Default [None,None]. Set limits of y-Axis. None leaves limit unchanged.
 + **xlim: array-like**. Default [None,None]. Set limits of x-Axis. None leaves limit unchanged.
