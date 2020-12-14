@@ -84,9 +84,11 @@ Optional:
 + **save: boolean**. default False. Saving of Figure. Resolution can be modified in `settings.ini` in the section [plotting] under 'DPI'.
 + **x_axis: {'sample_temp', 'time'}**. Default 'sample_temp'. x-axis can be either sample temperature or measurement time.
 + **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values normalized on the reference mass. If which = 'IR', calibration is required.
-+ **ylim: array-like**. Default [None,None]. Set limits of y-Axis. None leaves limit unchanged.
-+ **xlim: array-like**. Default [None,None]. Set limits of x-Axis. None leaves limit unchanged.
++ **xlim: array-like**. Default [None, None]. Set limits of x-Axis. None leaves limit unchanged.
 + **legend: boolean**. Default True. Show legend.
+
+Only if which in ['TG', 'heatflow']
++ **ylim: array-like**. Default [None, None]. Set limits of primary y-Axis. None leaves limit unchanged.
 
 Only if which in ['IR', 'DIR', 'cumsum', 'IR_to_DTG']
 + **gases: list**. Default []. If default, show all gases in IR data. Else select subset of gases found in columns of TG_IR.ir.
