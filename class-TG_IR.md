@@ -126,3 +126,8 @@ If mode = 'recalibrate':
   + 'max': Assumes, that each of the supplied gases accounts solely for the mass loss of one decomposition step. Parallel release of other gases as well as side reactions are not considered.
   + 'co_oxi': Assumes, that carbon monoxide is partly oxidized to carbon dioxide.
   + 'iter': Accomdates for the parallel release of different gases during the same decomposition step and assumes, that the sum of released gases accounts for the mass loss during that decomposition step.
+
+### Functions that handle multiple instances 
+## plots()
+## fits()
+## robustness()
