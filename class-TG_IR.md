@@ -70,7 +70,7 @@ If calibration data is supplied:
 + **reference: str**. Default 'load'  Unique root name of reference measurement. If default, tries to read reference from `Samplelog.xlsx`. 
 
 Optional:
-+ **how: {'h2o', 'mass', float, None}**. default 'h2o'. Method to determine the dry point of the sample. If 'h2o', the dry point is derived from the water peak between 50 and 200 °C. Similar with 'mass', the dry point is derived from DTG. If a float is supplied, the value is interpreted as the dry temperature. If the sample is expected to be dry in the first place, None should be supplied.  
++ **how: {'h2o', 'sample_mass', float, None}**. default 'h2o'. Method to determine the dry point of the sample. If 'h2o', the dry point is derived from the water peak between 50 and 200 °C. Similar with 'mass', the dry point is derived from DTG. If a float is supplied, the value is interpreted as the dry temperature. If the sample is expected to be dry in the first place, None should be supplied.  
 + **plot: boolean**. default False. Show plots with data after and prior to correction as well as the determination of the dry point.
 + **ref_mass: {'sample_mass', 'dry_mass', 'final_mass', None}**. default None. Reference mass to calculated the relative mass steps. If None, TG_IR.info['reference_mass'] is used.
 
