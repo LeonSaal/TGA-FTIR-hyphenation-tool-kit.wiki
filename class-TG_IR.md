@@ -2,7 +2,7 @@ The `TG_IR` class is the core of this project, that unites all he necessary func
 _A showcase can be found on the [example](https://github.com/LeonSaal/TG_IR/wiki/Example) page._
 
 # Initialization
-## TG_IR(name, mode = 'construct', alias = 'load')
+## TG_IR(name, mode = 'construct', alias = 'load', profile = 'Otto', **kwargs)
 Initializes object with either TG or IR data or both.  The functions reading TG and IR-data are designed to work with the output of distinct devices, namely the TGA/DSC 3+ thermobalance (Mettler Toledo) and Nicolet iS50 FTIR-spectrometer (Thermo Scientic). For other devices, the code has to be modified accordingly. Further information can be found on the page on [adaption](https://github.com/LeonSaal/TG_IR/wiki/Adaption).
 ## Parameters
 + **name: str**. Unique root name of measurement. 
@@ -10,24 +10,24 @@ Initializes object with either TG or IR data or both.  The functions reading TG 
 Optional:
 + **mode: {'construct', 'pickle'}**. Default 'construct'. If 'construct', object is initialized with raw data from measurement. All files to be read must be within a subdirectory of the path supplied in `settings.ini` under _dir_data_. If 'pickle', object is de-serialized from pickle file. Is complementary to [TG_IR.save](https://github.com/LeonSaal/TG_IR/wiki/class-TG_IR#tg_irsave)(how = 'pickle')
 + **alias: str**. Default 'load'. Alias for measurement to show in plots. If default, tries to read alias from `Samplelog.xlsx`, except is the supplied _name_.
++ **profile: str**. Default 'Otto'. Defines the way to read TGA-Data from raw data.
++ ****kwargs**. Arguments to pass on to [TG_IR.dry_weight()](https://github.com/LeonSaal/TG_IR/wiki/class-TG_IR#tg_irdry_weight), that is being called during initialization.
 
 ___
-# Class variables
-Optional:
+# Instance variables
 ## Calibration data:
 + **TG_IR.linreg: pandas.DataFrame**. Contains characteristic values for the calibrated gases, such as 'slope' and 'intercept'.
 + **TG_IR.stats: pandas.DataFrame**. Contains statistical parameters regarding the linear regression, such as _LOD_ and _LOQ_.
 For more information visit the page on [calibration](https://github.com/LeonSaal/TG_IR/wiki/Calibration)
 
-___
-# Instance variables
 ## TG_IR.info: dict 
 Contains information on the sample as well as characteristic masses or total released gases.
 ### keywords
 + **name: str**. See initialization.
 + **alias: str**. See initialization.
-+ **sample_mass: float**. Initial mass.
-+ **reference_mass: str**. Mass used to normalize data e.g. 'sample_mass'.
++ **name: str**. See initialization.
++ **initial_mass: float**. Initial mass.
++ **reference_mass: str**. Mass used to normalize data e.g. 'initial_mass'.
 
 For IR data:
 + **gases**
@@ -49,7 +49,7 @@ Columns:
 ___
 # Methods
 ## `TG_IR.corr`
-### TG_IR.corr(self, reference = 'load', how = 'h2o', plot = False, ref_mass = None)
+### TG_IR.corr(self, reference = 'load', how_dry = 'H2O', plot = False, ref_mass = 'dry_mass', xlim = [None,None], ylim = [None,None])
 Corrects raw data with data from reference measurement. For more information visit the page on the [correction of raw data](https://github.com/LeonSaal/TG_IR/wiki/Correction-of-raw-data). From the corrected data, the drying point is derived and the total amount of released gases is calculated. TG_IR.info is expanded by the keywords:
 + **reference: str**
 
@@ -70,9 +70,48 @@ If calibration data is supplied:
 + **reference: str**. Default 'load'  Unique root name of reference measurement. If default, tries to read reference from `Samplelog.xlsx`. 
 
 Optional:
-+ **how: {'h2o', 'sample_mass', float, None}**. default 'h2o'. Method to determine the dry point of the sample. If 'h2o', the dry point is derived from the water peak between 50 and 200 °C. Similar with 'mass', the dry point is derived from DTG. If a float is supplied, the value is interpreted as the dry temperature. If the sample is expected to be dry in the first place, None should be supplied.  
++ **how_dry: {'H2O', 'sample_mass', float, None}**. default 'h2o'. Method to determine the dry point of the sample. If 'H2O', the dry point is derived from the water peak between 50 and 200 °C. Similar with 'mass', the dry point is derived from DTG. If a float is supplied, the value is interpreted as the dry temperature. If the sample is expected to be dry in the first place, None should be supplied.  
 + **plot: boolean**. default False. Show plots with data after and prior to correction as well as the determination of the dry point.
-+ **ref_mass: {'sample_mass', 'dry_mass', 'final_mass', None}**. default None. Reference mass to calculated the relative mass steps. If None, TG_IR.info['reference_mass'] is used.
++ **ref_mass: {'initial_mass', 'dry_mass', 'final_mass'}**. default None. Reference mass to calculated the relative mass steps.
+
+If plot == True:
+Works only for dry mass determination.
++ **xlim: array-like**. Default [None, None]. Set limits of x-Axis. None leaves limit unchanged.
++ **ylim: array-like**. Default [None, None]. Set limits of primary y-Axis. None leaves limit unchanged.
+
+## `TG_IR.get_value`
+### TG_IR.get_value(self,*values, which='sample_mass', at='sample_temp')
+Get values from TG_IR.tga at certain points.
+
+### Parameters
++ ** *values: float**. values of 'at', where to get the values of 'which'
+
+Optional:
++ **which: {'sample_mass','reference_temp','time','sample_temp'}**. Default 'sample_mass'. Desired value
++ **at: {'sample_mass','reference_temp','time','sample_temp'}**. Default 'sample_temp'. Reference value
+
+## `TG_IR.dry_weight()`
+### TG_IR.dry_weight(self,how_dry='H2O',plot=False,ref_mass='dry_mass',save=False,xlim=[None,None],ylim=[None,None])
+Determines the dry_weight and mass steps of measurement. TG_IR.info is expanded by the keywords:
+
++ **dry_mass: float**. Dry mass of sample if how != None.
++ **dry_temp: float**. Dry temperature of sample if how != None.
++ **dry_time: float**. Dry time of sample in __s__ if how != None.
++ **final_mass: float**. Final mass of sample
++ **ml_'step': float**. Mass loss for each step of the measurement, e.g. drying step and different method gases.
++ **rel_ml_'step': float**. Relative mass loss for each step of the measurement, e.g. drying step and different method gases. See description of parameter 'ref_mass'.
+
+### Parameters
+Optional:
++ **how_dry: {'H2O', 'sample_mass', float, None}**. default 'h2o'. Method to determine the dry point of the sample. If 'H2O', the dry point is derived from the water peak between 50 and 200 °C. Similar with 'mass', the dry point is derived from DTG. If a float is supplied, the value is interpreted as the dry temperature. If the sample is expected to be dry in the first place, None should be supplied.  
++ **plot: boolean**. default False. Show plots with data after and prior to correction as well as the determination of the dry point.
++ **ref_mass: {'initial_mass', 'dry_mass', 'final_mass'}**. default None. Reference mass to calculated the relative mass steps.
+
+If plot == True:
+Works only for dry mass determination.
++ **xlim: array-like**. Default [None, None]. Set limits of x-Axis. None leaves limit unchanged.
++ **ylim: array-like**. Default [None, None]. Set limits of primary y-Axis. None leaves limit unchanged.
+
 
 ## `TG_IR.plot`
 ### TG_IR.plot(self, which, save = False, x_axis = 'sample_temp', y_axis = 'orig', ylim = [None,None], xlim = [None,None], legend = False, gases = [])
@@ -94,7 +133,7 @@ Only if which in ['IR', 'DIR', 'cumsum', 'IR_to_DTG']
 + **gases: list**. Default []. If default, show all gases in IR data. Else select subset of gases found in columns of TG_IR.ir.
 
 ## `TG_IR.fit`
-### TG_IR.fit(self, reference, T_max = None, plot = True, func = multi_gauss, y_axis = 'orig', save = True)
+### TG_IR.fit(self, reference, T_max = None, plot = True, func = multi_gauss, y_axis = 'orig', save = True, presets = None, predef_tol = 0.01)
 Perform deconvolution of IR data. For more information visit page on [deconvolution](https://github.com/LeonSaal/TG_IR/wiki/Deconvolution).
 ### Parameters
 + **reference: str**. Acronym of reference found in first column of `Fitting_parameter.xlsx`. Used to define number and name of peaks to fit each gas as well as their initial center.
@@ -105,6 +144,8 @@ Optional:
 + **func: callable**. Default multi_gauss. Model function to fit IR data. Default is sum of gaussian functions.
 + **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values in molar amounts, where calibration is required.
 + **save: boolean**. Default True. Save results of fit in subdirectory of directory defined in `settings.ini` section [paths] under _dir_fitting_.
++ **presets: dict**. Default None. Presets for deconvolution of gases. If None, presets are loaded from 'Fitting_parameter.xlsx' (see [Deconvolution](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/Deconvolution))
+ **predef_tol: 0 < float < 1**. Default 0.01. If groups are predefined from deconvolution results of other gases, this sets the tolerance in which they can deviate during deconvolution. E.g. if predef_tol = 0.01, the parameter can vary within 0.99 and 1.01 times the reference value.
 
 ## `TG_IR.save`
 ### TG_IR.save(self, how = 'pickle', overwrite = False)
@@ -126,6 +167,8 @@ If mode = 'recalibrate':
   + 'max': Assumes, that each of the supplied gases accounts solely for the mass loss of one decomposition step. Parallel release of other gases as well as side reactions are not considered.
   + 'co_oxi': Assumes, that carbon monoxide is partly oxidized to carbon dioxide.
   + 'iter': Accomdates for the parallel release of different gases during the same decomposition step and assumes, that the sum of released gases accounts for the mass loss during that decomposition step.
+
+
 
 ### Functions that handle multiple instances 
 ## plots()
