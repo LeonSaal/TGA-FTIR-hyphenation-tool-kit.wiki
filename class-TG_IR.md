@@ -1,4 +1,4 @@
-The `TG_IR` class is the core of this project, that unites all he necessary funcionality.
+The `TG_IR` class is the core of this project, that unites all the necessary funcionality.
 _A showcase can be found on the [example](https://github.com/LeonSaal/TG_IR/wiki/Example) page._
 
 # Initialization
@@ -49,7 +49,7 @@ Columns:
 ___
 # Methods
 ## `TG_IR.corr`
-### TG_IR.corr(self, reference = 'load', how_dry = 'H2O', plot = False, ref_mass = 'dry_mass', xlim = [None,None], ylim = [None,None])
+TG_IR.corr(self, reference = 'load', how_dry = 'H2O', plot = False, ref_mass = 'dry_mass', xlim = [None,None], ylim = [None,None])
 Corrects raw data with data from reference measurement. For more information visit the page on the [correction of raw data](https://github.com/LeonSaal/TG_IR/wiki/Correction-of-raw-data). From the corrected data, the drying point is derived and the total amount of released gases is calculated. TG_IR.info is expanded by the keywords:
 + **reference: str**
 
@@ -80,7 +80,7 @@ Works only for dry mass determination.
 + **ylim: array-like**. Default [None, None]. Set limits of primary y-Axis. None leaves limit unchanged.
 
 ## `TG_IR.get_value`
-### TG_IR.get_value(self,*values, which='sample_mass', at='sample_temp')
+TG_IR.get_value(self,*values, which='sample_mass', at='sample_temp')
 Get values from TG_IR.tga at certain points.
 
 ### Parameters
@@ -91,7 +91,7 @@ Optional:
 + **at: {'sample_mass','reference_temp','time','sample_temp'}**. Default 'sample_temp'. Reference value
 
 ## `TG_IR.dry_weight()`
-### TG_IR.dry_weight(self,how_dry='H2O',plot=False,ref_mass='dry_mass',save=False,xlim=[None,None],ylim=[None,None])
+TG_IR.dry_weight(self,how_dry='H2O',plot=False,ref_mass='dry_mass',save=False,xlim=[None,None],ylim=[None,None])
 Determines the dry_weight and mass steps of measurement. TG_IR.info is expanded by the keywords:
 
 + **dry_mass: float**. Dry mass of sample if how != None.
@@ -114,7 +114,7 @@ Works only for dry mass determination.
 
 
 ## `TG_IR.plot`
-### TG_IR.plot(self, which, save = False, x_axis = 'sample_temp', y_axis = 'orig', ylim = [None,None], xlim = [None,None], legend = False, gases = [])
+TG_IR.plot(self, which, save = False, x_axis = 'sample_temp', y_axis = 'orig', ylim = [None,None], xlim = [None,None], legend = False, gases = [])
 Different plotting options for TG, IR or combined data. 
 ### Parameters
 + **which: {'TG', 'IR', 'DIR', 'cumsum', 'heat_flow', 'IR_to_DTG'}**. Plot to show. 'TG' for TG data, 'IR' for IR data, 'DIR' for first derivative of IR data, 'cumsum' for cumulative IR data, 'heat_flow' for heat_flow data and 'IR_to_DTG' for comparison of DTG with DTG reconstructed from IR data.
@@ -133,7 +133,7 @@ Only if which in ['IR', 'DIR', 'cumsum', 'IR_to_DTG']
 + **gases: list**. Default []. If default, show all gases in IR data. Else select subset of gases found in columns of TG_IR.ir.
 
 ## `TG_IR.fit`
-### TG_IR.fit(self, reference, T_max = None, plot = True, func = multi_gauss, y_axis = 'orig', save = True, presets = None, predef_tol = 0.01)
+TG_IR.fit(self, reference, T_max = None, plot = True, func = multi_gauss, y_axis = 'orig', save = True, presets = None, predef_tol = 0.01)
 Perform deconvolution of IR data. For more information visit page on [deconvolution](https://github.com/LeonSaal/TG_IR/wiki/Deconvolution).
 ### Parameters
 + **reference: str**. Acronym of reference found in first column of `Fitting_parameter.xlsx`. Used to define number and name of peaks to fit each gas as well as their initial center.
@@ -148,7 +148,7 @@ Optional:
  **predef_tol: 0 < float < 1**. Default 0.01. If groups are predefined from deconvolution results of other gases, this sets the tolerance in which they can deviate during deconvolution. E.g. if predef_tol = 0.01, the parameter can vary within 0.99 and 1.01 times the reference value.
 
 ## `TG_IR.save`
-### TG_IR.save(self, how = 'pickle', overwrite = False)
+TG_IR.save(self, how = 'pickle', overwrite = False)
 Save content of object as serialized pickle file or in an excel spreadsheet. Either way, TG_IR.info is written in `Samplelog.xlsx`. 
 ### Parameters
 Optional:
@@ -156,7 +156,7 @@ Optional:
 + **overwrite: boolean**. Default False. Overwrite data in `Samplelog.xlsx` with information from TG_IR.info.
 
 ## `TG_IR.calibrate`
-### TG_IR.calibrate(plot = False, mode = 'load', method = 'max')
+TG_IR.calibrate(plot = False, mode = 'load', method = 'max')
 Calibrate IR by either loading provided data or recalibrating with TG and IR data from the decomposition of inorganic solids as described by [Gabriela Hotová and Václav Slovák](https://doi.org/10.1016/j.tca.2016.03.012).
 ### Parameters
 + **mode: {'load', 'recalibrate'}**. Default 'load'. Tries to load calibration data located under _'dir_calibration'_ in the `settings.ini`. If none is found, you should 'recalibrate' and follow the instructions.
@@ -168,9 +168,53 @@ If mode = 'recalibrate':
   + 'co_oxi': Assumes, that carbon monoxide is partly oxidized to carbon dioxide.
   + 'iter': Accomdates for the parallel release of different gases during the same decomposition step and assumes, that the sum of released gases accounts for the mass loss during that decomposition step.
 
-
-
-### Functions that handle multiple instances 
+# Functions that handle multiple instances 
 ## plots()
+plots(TG_IR, plot, x_axis = 'sample_temp', y_axis = 'orig', ylim = [None, None], xlim = [None, None], gas = None, save = False, 
+legend = True, reference_mass = 'reference_mass'):
+Overlay plots of different objects.
+### Parameters    
+**plot: {'TG', 'IR', 'heat_flow'}**. Plot to show.
+
+Optional:
++ **save: boolean**. default False. Saving of Figure. Resolution can be modified in `settings.ini` in the section [plotting] under 'DPI'.
++ **x_axis: {'sample_temp', 'time'}**. Default 'sample_temp'. x-axis can be either sample temperature or measurement time.
++ **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values normalized on the reference mass. If which = 'IR', calibration is required.
++ **xlim: array-like**. Default [None, None]. Set limits of x-Axis. None leaves limit unchanged.
++ **ylim: array-like**. Default [None, None]. Set limits of primary y-Axis. None leaves limit unchanged.
++ **legend: boolean**. Default True. Show legend.
++ **reference_mass: {'reference_mass', 'dry_mass', 'initial_mass', 'final_mass'}**. Default 'reference_mass'. See y_axis
+
+Only if plot = 'IR'
++ **gas: str**. Default None. Gas to compare.
+
 ## fits()
+fits(TG_IR, reference, save = True, presets = None, **kwargs):
+Perform .fit operation on several objects and calculating statistical values for samples of same type.
+### Parameters 
++ **reference: str**. Acronym of reference found in first column of `Fitting_parameter.xlsx`. Used to define number and name of peaks to fit each gas as well as their initial center.
+
+Optional:
++ **save: boolean**. Default True. Save results of fit in subdirectory of directory defined in `settings.ini` section [paths] under _dir_fitting_.
++ **T_max: float or None**. Default None. Upper boundary for temperature.
++ **plot: boolean**. Default True. Show plot of deconvolution result.
++ **func: callable**. Default multi_gauss. Model function to fit IR data. Default is sum of gaussian functions.
++ **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values in molar amounts, where calibration is required.
++ **presets: dict**. Default None. Presets for deconvolution of gases. If None, presets are loaded from 'Fitting_parameter.xlsx' (see [Deconvolution](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/Deconvolution))
+ **predef_tol: 0 < float < 1**. Default 0.01. If groups are predefined from deconvolution results of other gases, this sets the tolerance in which they can deviate during deconvolution. E.g. if predef_tol = 0.01, the parameter can vary within 0.99 and 1.01 times the reference value.
+
+
 ## robustness()
+robustness(TG_IR, reference, T_max = None, save = True, var_T = 10, var_rel = 0.3, ylim = [0, None], **kwargs):
+Testing robustness of fitting procedure by varying the fitting parameters center, center tolerance, initial height and HWHM as well as maximum HWHM.
+
+### Parameters
++ **reference: str**. Acronym of reference found in first column of `Fitting_parameter.xlsx`. Used to define number and name of peaks to fit each gas as well as their initial center.
+
+Optional:
++ **T_max: float**. Default None. Upper limit of fitting range in °C.
++ **save: boolean**. Default True. Save results of fit in subdirectory of directory defined in `settings.ini` section [paths] under _dir_fitting_.
++ **var_T: flaot**. Default 10. Amount of variance for center and tolerance center and maximum HWHM in °C.
++ **var_rel: float**. Default 0.3. Amount of variance for initial height and HWHM relative to maximum height and HWHM.
++ **ylim: [float, float]**. Default [0, None]. Set limits of primary y-Axis. None leaves limit unchanged.
++ **kwargs** to pass onto fits() and consequently .fit()
