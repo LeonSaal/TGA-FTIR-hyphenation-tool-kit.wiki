@@ -11,6 +11,7 @@ _A showcase can be found on the [example](https://github.com/LeonSaal/TG_IR/wiki
 # 1. Initialization
 TG_IR(name, mode = 'construct', alias = 'load', profile = 'Otto', **kwargs)
 Initializes object with either TG or IR data or both.  The functions reading TG and IR-data are designed to work with the output of distinct devices, namely the TGA/DSC 3+ thermobalance (Mettler Toledo) and Nicolet iS50 FTIR-spectrometer (Thermo Scientic). For other devices, the code has to be modified accordingly. Further information can be found on the page on [adaption](https://github.com/LeonSaal/TG_IR/wiki/Adaption).
+
 **Parameters:**
 > + **name: str**. Unique root name of measurement. 
 
