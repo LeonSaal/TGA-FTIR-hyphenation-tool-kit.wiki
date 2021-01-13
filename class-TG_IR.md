@@ -189,8 +189,16 @@ Calibrate IR by either loading provided data or recalibrating with TG and IR dat
 >   + 'iter': Accomdates for the parallel release of different gases during the same decomposition step and assumes, that the sum of released gases accounts for the mass loss during that decomposition step.
 
 ***
-# 4. Functions that handle multiple instances 
-## 4.1 plots
+# 4. Functions that handle multiple instances
+## 4.1 overview
+Get tabular overview of objects in list.
+
+`overview(objs)`
+
+**Parameters:**
+> **objs: list of TG_IR instances**. List to get contents from.
+
+## 4.2 plots
 Overlay plots of different objects.
 
 `plots(TG_IR, plot, x_axis = 'sample_temp', y_axis = 'orig', ylim = [None, None], xlim = [None, None], gas = None, save = False, `
@@ -212,7 +220,7 @@ Overlay plots of different objects.
 > + **gas: str**. Default None. Gas to compare.
 
 ***
-## 4.2 fits
+## 4.3 fits
 Perform .fit operation on several objects and calculating statistical values for samples of same type.
 
 `fits(TG_IR, reference, save = True, presets = None, **kwargs)`
@@ -231,7 +239,7 @@ Perform .fit operation on several objects and calculating statistical values for
 >  **predef_tol: 0 < float < 1**. Default 0.01. If groups are predefined from deconvolution results of other gases, this sets the tolerance in which they can deviate during deconvolution. E.g. if predef_tol = 0.01, the parameter can vary within 0.99 and 1.01 times the reference value.
 
 ***
-## 4.3 robustness
+## 4.4 robustness
 Testing robustness of fitting procedure by varying the fitting parameters center, center tolerance, initial height and HWHM as well as maximum HWHM.
 
 `robustness(TG_IR, reference, T_max = None, save = True, var_T = 10, var_rel = 0.3, ylim = [0, None], **kwargs)`
