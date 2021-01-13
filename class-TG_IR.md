@@ -2,10 +2,10 @@ The `TG_IR` class is the core of this project, that unites all the necessary fun
 _A showcase can be found on the [example](https://github.com/LeonSaal/TG_IR/wiki/Example) page._
 
 # Index
-1. [Initialization](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR/_edit#1-initialization)
-2. [Instance variables](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR/_edit#2-instance-variables)
-3. [Methods](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR/_edit#3-methods)
-4. [Advanced functions](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR/_edit#4-functions-that-handle-multiple-instances)
+1. [Initialization](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#1-initialization)
+2. [Instance variables](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#2-instance-variables)
+3. [Methods](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#3-methods)
+4. [Advanced functions](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#4-functions-that-handle-multiple-instances)
 
 ***
 # 1. Initialization
