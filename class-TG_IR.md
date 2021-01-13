@@ -199,6 +199,7 @@ Get tabular overview of objects in list.
 **Parameters:**
 > **objs: list of TG_IR instances**. List to get contents from.
 
+***
 ## 4.2 plots
 Overlay plots of different objects.
 
