@@ -155,6 +155,7 @@ Perform deconvolution of IR data. For more information visit page on [deconvolut
 
 > Optional:
 > + **T_max: float or None**. Default None. Upper boundary for temperature.
+> + **T_max_tol: float**. Default 50.
 > + **plot: boolean**. Default True. Show plot of deconvolution result.
 > + **func: callable**. Default multi_gauss. Model function to fit IR data. Default is sum of gaussian functions.
 > + **y_axis: {'orig', 'rel'}**. Default 'orig'. y-axis can be either original ('orig') data in units of raw data or relative ('rel') values in molar amounts, where calibration is required.
