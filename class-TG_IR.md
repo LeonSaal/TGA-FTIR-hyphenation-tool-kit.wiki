@@ -148,7 +148,7 @@ Different plotting options for TG, IR or combined data.
 ### 3.5 TG_IR.fit
 Perform deconvolution of IR data. For more information visit page on [deconvolution](https://github.com/LeonSaal/TG_IR/wiki/Deconvolution).
 
-`TG_IR.fit(self, reference, T_max = None, plot = True, func = multi_gauss, y_axis = 'orig', save = True, presets = None, predef_tol = 0.01)`
+`TG_IR.fit(self, reference, T_max = None, T_max_tol = 50, plot = True, func = multi_gauss, y_axis = 'orig', save = True, presets = None, predef_tol = 0.01)`
 
 **Parameters:**
 > + **reference: str**. Acronym of reference found in first column of `Fitting_parameter.xlsx`. Used to define number and name of peaks to fit each gas as well as their initial center.
