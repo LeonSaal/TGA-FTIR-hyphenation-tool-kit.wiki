@@ -226,10 +226,11 @@ Overlay plots of different objects.
 ## 4.3 fits
 Perform .fit operation on several objects and calculating statistical values for samples of same type.
 
-`fits(TG_IR, reference, save = True, presets = None, **kwargs)`
+`fits(objs, reference, save = True, presets = None, **kwargs)`
 
 
 **Parameters:** 
+> **objs: list of TG_IR instances**. Objects to perform fitting on.
 > + **reference: str**. Acronym of reference found in first column of `Fitting_parameter.xlsx`. Used to define number and name of peaks to fit each gas as well as their initial center.
 
 > Optional:
@@ -245,9 +246,10 @@ Perform .fit operation on several objects and calculating statistical values for
 ## 4.4 robustness
 Testing robustness of fitting procedure by varying the fitting parameters center, center tolerance, initial height and HWHM as well as maximum HWHM.
 
-`robustness(TG_IR, reference, T_max = None, save = True, var_T = 10, var_rel = 0.3, ylim = [0, None], **kwargs)`
+`robustness(objs, reference, T_max = None, save = True, var_T = 10, var_rel = 0.3, ylim = [0, None], **kwargs)`
 
 **Parameters:**
+> **objs: list of TG_IR instances**.
 > + **reference: str**. Acronym of reference found in first column of `Fitting_parameter.xlsx`. Used to define number and name of peaks to fit each gas as well as their initial center.
 
 > Optional:
