@@ -1,10 +1,16 @@
 The release rates of gases can be deconvoluted in order to estimate the contribution of different entities. For samples of activated carbons e.g. this could be different oxygenated surface complexes, that decompose in overlapping temperature ranges, releasing the same gas(es).
 
+![deconv_scheme - Kopie](https://user-images.githubusercontent.com/68274160/105710666-b7f36400-5f17-11eb-8a0a-949bf13e463a.png)
+
+
 The deconvolution is performed using the [Scipy curve_fit](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.curve_fit.html) function and the _Trust Region Reflective algorithm_. By default the sum of gaussian functions is used to represent the gas profiles. 
 Each gaussian function can be characterized with three parameters:
-+ center in °C, the mode of the function
++ center (T_m) in °C, the mode of the function
 + height in arbitrary units, depending on FTIR. The maximum height at peak center
 + width in °C (commonly, the **H**alf **W**idth at **H**alf **M**aximum, **HWHM** is used)
+
+
+![image](https://user-images.githubusercontent.com/68274160/105710221-1704a900-5f17-11eb-9eee-41b80178c22d.png)
 
 # Initial values and bounds
 
