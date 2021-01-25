@@ -3,7 +3,7 @@ If the TG-data is structured similar to...
 
 ![tg Kopie](https://user-images.githubusercontent.com/68274160/105706643-14538500-5f12-11eb-9927-c2e8a4f2c2c8.png)
 
-... you can add a row to _Profiles.xlsx_. Make sure, that you just alter the order of column names but not the names itself. In the _settings.ini_ under [coupling] you can now specify the default profile name. 
+... you can add a row to _Profiles.xlsx_. Make sure, that you just alter the order of column names but not the names itself. The 'sep' column is meant for the decimal separator. In the _settings.ini_ under [coupling] you can now specify the default profile name. 
 
 **If that does not work, the code has to be modified accordingly**. 
 
