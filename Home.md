@@ -7,5 +7,6 @@ Visit the site on the [TG_IR](https://github.com/LeonSaal/TGA-FTIR-hyphenation-t
 Unpack files from supplementary folder and rename package folder to "TGA_FTIR_tools" to yield the following folder structure:
 + __TGA_FTIR_tools__
 + settings.ini
-+ Fitting parameter.xlsx
++ Fitting_parameter.xlsx
++ Profiles.xlsx
 
