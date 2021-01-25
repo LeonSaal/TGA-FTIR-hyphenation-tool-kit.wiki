@@ -59,7 +59,7 @@ For each parameter, initial center (_center_0_), center tolerance (_tolerance_ce
 For each obj in objs, this results in 1 + 2 * (4 + N(gaussian functions)) individual fits.
 > 1 [initial fit] + 2 [due to raising and lowering] * (4 [_tolerance_center_, _hwhm_max_, _height_0_, _hwhm_0_] + N(gaussian functions))
 
-For each of the five parameters, there are now two results for_q_ in addition to the initial results, 11 in total. For a better overview these results are further summarized:
+For each of the five parameters, there are now two results for _q_ in addition to the initial results, 11 in total. For a better overview these results are further summarized:
 
 * mean: mean of all mean values for each sample
 * meanstddev: standard deviation of all mean values for each sample
