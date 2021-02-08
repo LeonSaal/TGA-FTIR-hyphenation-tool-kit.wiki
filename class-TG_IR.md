@@ -19,7 +19,7 @@ Initializes object with either TG or IR data or both.  The functions reading TG 
 > + **mode: {'construct', 'pickle'}**. Default 'construct'. If 'construct', object is initialized with raw data from measurement. All files to be read must be within a subdirectory of the path supplied in `settings.ini` under _dir_data_. If 'pickle', object is de-serialized from pickle file. Is complementary to [TG_IR.save](https://github.com/LeonSaal/TG_IR/wiki/class-TG_IR#tg_irsave)(how = 'pickle').
 > + **alias: str**. Default 'load'. Alias for measurement to show in plots. If default, tries to read alias from `Samplelog.xlsx`, except is the supplied _name_.
 > + **profile: str**. Default 'Otto'. Defines the way to read TGA-Data from raw data. For further explanation visit [adaption](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/Adaption). 
-> + ****kwargs**. Arguments to pass on to [TG_IR.dry_weight()](https://github.com/LeonSaal/TG_IR/wiki/class-TG_IR#tg_irdry_weight), that is being called during initialization.
+> + ****kwargs**. Arguments to pass on to [TG_IR.dry_weight()](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#33-tg_irdry_weight), that is being called during initialization.
 
 # 2. Instance variables
 > Calibration data:
