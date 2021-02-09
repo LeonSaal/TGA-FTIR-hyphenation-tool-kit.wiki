@@ -209,7 +209,7 @@ Overlay plots of different objects.
 `legend = True, reference_mass = 'reference_mass')`
 
 **Parameters:**    
-> + **plot: {'TG', 'IR', 'heat_flow'}**. Plot to show.
+> + **plot: {'TG', 'DTG', 'IR', 'heat_flow'}**. Plot to show.
 
 > Optional:
 > + **save: boolean**. default False. Saving of Figure. Resolution can be modified in `settings.ini` in the section [plotting] under 'DPI'.
