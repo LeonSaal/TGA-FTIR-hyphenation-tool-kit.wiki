@@ -22,10 +22,6 @@ Initializes object with either TG or IR data or both.  The functions reading TG 
 > + ****kwargs**. Arguments to pass on to [TG_IR.dry_weight()](https://github.com/LeonSaal/TGA-FTIR-hyphenation-tool-kit/wiki/class-TG_IR#33-tg_irdry_weight), that is being called during initialization.
 
 # 2. Instance variables
-> Calibration data:
- + **TG_IR.linreg: pandas.DataFrame**. Contains characteristic values for the calibrated gases, such as 'slope' and 'intercept'.
- + **TG_IR.stats: pandas.DataFrame**. Contains statistical parameters regarding the linear regression, such as _LOD_ and _LOQ_.
-For more information visit the page on [calibration](https://github.com/LeonSaal/TG_IR/wiki/Calibration)
 
  + **TG_IR.info: dict**
 Contains information on the sample as well as characteristic masses or total released gases.
@@ -51,6 +47,11 @@ Contains information on the sample as well as characteristic masses or total rel
 > + time
 > + sample_temp
 > + gases
+
+> Calibration data:
+ + **TG_IR.linreg: pandas.DataFrame**. Contains characteristic values for the calibrated gases, such as 'slope' and 'intercept'.
+ + **TG_IR.stats: pandas.DataFrame**. Contains statistical parameters regarding the linear regression, such as _LOD_ and _LOQ_.
+For more information visit the page on [calibration](https://github.com/LeonSaal/TG_IR/wiki/Calibration)
 
 ***
 # 3. Methods
